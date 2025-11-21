@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Library — All-in-One</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg1: #0b1226;
+            --bg2: #12263d;
+            --card: rgba(255, 255, 255, 0.06);
+            --accent: #4a90e2;
+            --muted: rgba(255, 255, 255, 0.7);
+            --success: #28a745;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: #fff
+        }
+        
+        a {
+            color: inherit
+        }
+        
+        .app {
+            min-height: 100vh;
+            display: flex;
+            gap: 24px;
+            padding: 28px
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+            border-radius: 12px;
+            padding: 18px;
+            flex-shrink: 0
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 18px
+        }
+        
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+        
+        .nav button {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer
+        }
+        
+        .nav button.active,
+        .nav button:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: white
+        }
+        
+        .small {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 8px
+        }
+        /* MAIN */
+        
+        .main {
+            flex: 1
+        }
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px
+        }
+        
+        .search {
+            width: 420px;
+            max-width: 60%;
+            display: flex;
+            gap: 8px
+        }
+        
+        .search input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white
+        }
+        
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+        
+        h2 {
+            margin: 0 0 10px 0
+        }
+        
+        .flex {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .btn {
+            background: var(--accent);
+            border: none;
+            color: #072133;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600
+        }
+        
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted)
+        }
+        
+        .btn.danger {
+            background: var(--danger);
+            color: white
+        }
+        /* Book list */
+        
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px
+        }
+        
+        .book {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 10px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+        
+        .book .meta {
+            font-size: 13px;
+            color: var(--muted)
+        }
+        
+        .book .title {
+            font-weight: 700;
+            margin: 6px 0
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end
+        }
+        /* Forms/layout */
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+        
+        label {
+            font-size: 13px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 6px
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.03);
+            color: white
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.03);
+            color: white;
+            min-height: 80px
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px
+        }
+        
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: left;
+            font-size: 14px
+        }
+        
+        th {
+            color: var(--muted);
+            font-weight: 600
+        }
+        
+        .muted {
+            color: var(--muted)
+        }
+        
+        .center {
+            text-align: center
+        }
+        
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            font-weight: 600
+        }
+        
+        .footer {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 12px;
+            text-align: center
+        }
+        /* Landing hero */
+        
+        .hero {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01))
+        }
+        
+        .hero .left {
+            max-width: 64%
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin: 0 0 8px 0
+        }
+        
+        .hero p {
+            color: var(--muted);
+            margin: 0 0 12px 0
+        }
+        
+        .hero .actions {
+            display: flex;
+            gap: 10px
+        }
+        /* responsive */
+        
+        @media(max-width:900px) {
+            .app {
+                flex-direction: column;
+                padding: 16px
+            }
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow: auto
+            }
+            .main {
+                width: 100%
+            }
+            .search {
+                max-width: 100%
+            }
+            .hero {
+                flex-direction: column;
+                align-items: flex-start
+            }
+            .hero .left {
+                max-width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app" class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar card">
+            <div class="logo">Smart Library</div>
+            <div class="nav" id="nav">
+                <button data-route="home" class="active">Home</button>
+                <button data-route="books">Books</button>
+                <button data-route="issue">Issue / Return</button>
+                <button data-route="students">Students</button>
+                <button data-route="dashboard">Admin Dashboard</button>
+                <button data-route="auth">Login / Signup</button>
+            </div>
+            <div class="small">Logged in as: <span id="currentUserName">Guest</span></div>
+            <div style="margin-top:12px">
+                <button id="logoutBtn" class="btn secondary" style="width:100%;display:none">Logout</button>
+            </div>
+            <div class="footer">Prototype — Client-side only • LocalStorage</div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="topbar">
+                <div class="search card">
+                    <input id="topSearch" placeholder="Search books by title, author or category..." />
+                    <button id="toggleView" class="btn secondary">Filter</button>
+                </div>
+                <div class="flex">
+                    <div id="userRole" class="pill">Guest</div>
+                </div>
+            </div>
+
+            <!-- ROUTES CONTENT -->
+            <div id="routeContent">
+
+                <!-- HOME / LANDING -->
+                <section id="home" class="card">
+                    <div class="hero">
+                        <div class="left">
+                            <h1>Manage Library Smarter — Fast & Easy</h1>
+                            <p class="muted">A full client-side prototype for college projects. Login as admin to manage books and students, or sign up as student to issue books.</p>
+                            <div class="actions">
+                                <button class="btn" onclick="navigate('books')">Browse Books</button>
+                                <button class="btn secondary" onclick="navigate('auth')">Login / Signup</button>
+                            </div>
+                        </div>
+                        <div class="right">
+                            <div style="width:220px;height:140px;background:linear-gradient(135deg,#4a90e2,#6a11cb);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700">Library</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BOOKS -->
+                <section id="books" class="card" style="display:none">
+                    <h2>Books Collection</h2>
+                    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+                        <select id="categoryFilter"><option value="">All Categories</option></select>
+                        <input id="bookSearch" placeholder="Search within books..." style="flex:1" />
+                        <button id="addBookOpen" class="btn">+ Add Book</button>
+                    </div>
+
+                    <div id="booksGrid" class="book-list"></div>
+
+                    <!-- Add book form (hidden by default) -->
+                    <div id="addBookForm" style="display:none;margin-top:14px" class="card">
+                        <h3>Add New Book</h3>
+                        <div class="grid-2">
+                            <div>
+                                <label>Title</label>
+                                <input id="newTitle" />
+                            </div>
+                            <div>
+                                <label>Author</label>
+                                <input id="newAuthor" />
+                            </div>
+                        </div>
+                        <div style="margin-top:10px" class="grid-2">
+                            <div>
+                                <label>Category</label>
+                                <select id="newCategory">
+                <option>ECE</option><option>CSE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option>
+              </select>
+                            </div>
+                            <div>
+                                <label>Copies</label>
+                                <input id="newCopies" type="number" min="1" value="1" />
+                            </div>
+                        </div>
+                        <div style="margin-top:10px;display:flex;gap:8px">
+                            <button class="btn" onclick="saveNewBook()">Save Book</button>
+                            <button class="btn secondary" onclick="toggleAddBook(false)">Cancel</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ISSUE / RETURN -->
+                <section id="issue" class="card" style="display:none">
+                    <h2>Issue / Return</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>Select Student</label>
+                            <select id="selectStudent"></select>
+                        </div>
+                        <div>
+                            <label>Select Book</label>
+                            <select id="selectBook"></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px" class="flex">
+                        <label style="margin-right:8px">Days to issue</label>
+                        <input id="issueDays" type="number" min="1" value="14" style="width:100px" />
+                        <button class="btn" onclick="issueSelected()">Issue Book</button>
+                    </div>
+
+                    <h3 style="margin-top:18px">Issued Books</h3>
+                    <table id="issuedTable">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Student</th>
+                                <th>Issued On</th>
+                                <th>Due On</th>
+                                <th>Fine (₹)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <!-- STUDENTS -->
+                <section id="students" class="card" style="display:none">
+                    <h2>Students</h2>
+                    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+                        <input id="studentName" placeholder="Student name" />
+                        <input id="studentId" placeholder="Student id / roll" />
+                        <button class="btn" onclick="addStudent()">Add Student</button>
+                    </div>
+
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Roll / ID</th>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <!-- ADMIN DASHBOARD -->
+                <section id="dashboard" class="card" style="display:none">
+                    <h2>Admin Dashboard</h2>
+                    <p class="muted">Quick stats</p>
+                    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+                        <div class="card" style="min-width:160px">
+                            <div class="muted">Total Books</div>
+                            <div id="statBooks" style="font-size:20px;font-weight:700">0</div>
+                        </div>
+                        <div class="card" style="min-width:160px">
+                            <div class="muted">Students</div>
+                            <div id="statStudents" style="font-size:20px;font-weight:700">0</div>
+                        </div>
+                        <div class="card" style="min-width:160px">
+                            <div class="muted">Issued</div>
+                            <div id="statIssued" style="font-size:20px;font-weight:700">0</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px">
+                        <button class="btn" onclick="exportData()">Export Data (console)</button>
+                    </div>
+                </section>
+
+                <!-- AUTH -->
+                <section id="auth" class="card" style="display:none">
+                    <h2>Login / Signup</h2>
+                    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:220px">
+                            <h3>Login</h3>
+                            <label>Email / ID</label>
+                            <input id="loginId" />
+                            <label style="margin-top:8px">Password</label>
+                            <input id="loginPwd" type="password" />
+                            <div style="margin-top:10px;display:flex;gap:8px">
+                                <button class="btn" onclick="login()">Login</button>
+                                <button class="btn secondary" onclick="prefillAdmin()">Use Admin</button>
+                            </div>
+                        </div>
+                        <div style="flex:1;min-width:220px">
+                            <h3>Signup (Student)</h3>
+                            <label>Name</label><input id="suName" />
+                            <label>Roll / ID</label><input id="suId" />
+                            <label>Password</label><input id="suPwd" type="password" />
+                            <div style="margin-top:10px;display:flex;gap:8px">
+                                <button class="btn" onclick="signup()">Create Account</button>
+                            </div>
+                            <div class="muted" style="margin-top:8px">Note: Admin account exists by default (admin/admin). Students sign up to issue books.</div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        /* =======================
+          Single-file Library App (All features)
+          - localStorage persistence
+          - admin: admin/admin
+          - includes Landing + Books + Issue/Return + Students + Admin + Auth
+        ======================= */
+
+        const STORAGE_KEYS = {
+            USERS: 'lib_users_v1',
+            BOOKS: 'lib_books_v1',
+            ISSUED: 'lib_issued_v1'
+        };
+        let state = {
+            currentUser: null,
+            users: [],
+            books: [],
+            issued: []
+        };
+
+        /* ---------- Initialization ---------- */
+        function init() {
+            state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || 'null') || seedUsers();
+            state.books = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKS) || 'null') || seedBooks();
+            state.issued = JSON.parse(localStorage.getItem(STORAGE_KEYS.ISSUED) || 'null') || [];
+            saveAll();
+
+            renderCategoryFilter();
+            renderBooks();
+            renderStudentsTable();
+            renderIssuedTable();
+            updateStats();
+            hookEvents();
+            showRoute('home');
+            updateUserUI();
+        }
+
+        function seedUsers() {
+            const admin = {
+                id: 'admin',
+                name: 'Administrator',
+                pwd: 'admin',
+                role: 'admin'
+            };
+            const sample = {
+                id: 's101',
+                name: 'Ravi Kumar',
+                pwd: 'pass123',
+                role: 'student'
+            };
+            return [admin, sample];
+        }
+
+        function seedBooks() {
+            return [{
+                id: genId(),
+                title: 'Electronic Devices and Circuits',
+                author: 'Boylestad',
+                category: 'ECE',
+                copies: 3
+            }, {
+                id: genId(),
+                title: 'Signals and Systems',
+                author: 'Alan V. Oppenheim',
+                category: 'ECE',
+                copies: 2
+            }, {
+                id: genId(),
+                title: 'Digital Signal Processing',
+                author: 'John G. Proakis',
+                category: 'ECE',
+                copies: 2
+            }, {
+                id: genId(),
+                title: 'Clean Code',
+                author: 'Robert C. Martin',
+                category: 'CSE',
+                copies: 2
+            }, {
+                id: genId(),
+                title: 'Database System Concepts',
+                author: 'Silberschatz',
+                category: 'CSE',
+                copies: 2
+            }, ];
+        }
+
+        function saveAll() {
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+            localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(state.books));
+            localStorage.setItem(STORAGE_KEYS.ISSUED, JSON.stringify(state.issued));
+        }
+
+        /* ---------- Utilities ---------- */
+        function genId() {
+            return 'b' + Math.random().toString(36).slice(2, 9);
+        }
+
+        function $(id) {
+            return document.getElementById(id)
+        }
+
+        function showRoute(route) {
+            ['home', 'books', 'issue', 'students', 'dashboard', 'auth'].forEach(r => {
+                const el = $(r);
+                if (el) el.style.display = (r === route ? '' : 'none');
+            });
+            document.querySelectorAll('#nav button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.route === route);
+            });
+            if (route === 'books') {
+                renderBooks();
+                renderCategoryFilter();
+            }
+            if (route === 'issue') {
+                populateIssueSelects();
+                renderIssuedTable();
+            }
+            if (route === 'students') {
+                renderStudentsTable();
+            }
+            updateStats();
+        }
+
+        function navigate(route) {
+            showRoute(route);
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            })
+        }
+
+        function updateUserUI() {
+            $('currentUserName').textContent = state.currentUser ? state.currentUser.name : 'Guest';
+            $('userRole').textContent = state.currentUser ? state.currentUser.role.toUpperCase() : 'GUEST';
+            $('logoutBtn').style.display = state.currentUser ? 'block' : 'none';
+            document.querySelectorAll('#nav button').forEach(b => {
+                if (b.dataset.route === 'dashboard') {
+                    b.style.display = (state.currentUser && state.currentUser.role === 'admin') ? '' : 'none';
+                }
+            });
+        }
+
+        /* ---------- Events ---------- */
+        function hookEvents() {
+            document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => showRoute(b.dataset.route)));
+            $('logoutBtn').addEventListener('click', () => {
+                state.currentUser = null;
+                updateUserUI();
+                navigate('home');
+            });
+            $('topSearch').addEventListener('input', e => {
+                const q = e.target.value.trim().toLowerCase();
+                renderBooks(q);
+            });
+            $('bookSearch').addEventListener('input', e => {
+                const q = e.target.value.trim().toLowerCase();
+                renderBooks(q);
+            });
+            $('categoryFilter').addEventListener('change', () => renderBooks($('topSearch').value));
+            $('addBookOpen').addEventListener('click', () => toggleAddBook(true));
+        }
+
+        /* ---------- BOOKS ---------- */
+        function renderCategoryFilter() {
+            const categories = Array.from(new Set(state.books.map(b => b.category))).sort();
+            const sel = $('categoryFilter');
+            sel.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(c => sel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+        }
+
+        function renderBooks(query = '') {
+            const grid = $('booksGrid');
+            grid.innerHTML = '';
+            const cat = $('categoryFilter').value;
+            const q = (query || '').toLowerCase();
+
+            const filtered = state.books.filter(b => {
+                if (cat && b.category !== cat) return false;
+                if (!q) return true;
+                return (b.title + ' ' + b.author + ' ' + b.category).toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="muted center">No books found</div>';
+                return;
+            }
+
+            filtered.forEach(b => {
+                        const avail = getAvailableCopies(b.id);
+                        grid.insertAdjacentHTML('beforeend', `
+      <div class="book">
+        <div>
+          <div class="meta">${b.category} • ${b.author}</div>
+          <div class="title">${b.title}</div>
+        </div>
+        <div>
+          <div class="meta">Copies: ${avail}/${b.copies}</div>
+          <div class="controls" style="margin-top:8px">
+            ${state.currentUser && state.currentUser.role==='admin' ? `<button class="btn secondary" onclick="editBook('${b.id}')">Edit</button>` : ''}
+            <button class="btn" onclick="quickIssue('${b.id}')">${avail>0 ? 'Issue' : 'Unavailable'}</button>
+            ${state.currentUser && state.currentUser.role==='admin' ? `<button class="btn danger" onclick="deleteBook('${b.id}')">Delete</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `);
+  });
+}
+function getAvailableCopies(bookId){
+  const book = state.books.find(b=>b.id===bookId);
+  if(!book) return 0;
+  const issuedCount = state.issued.filter(i=>i.bookId===bookId && !i.returned).length;
+  return Math.max(0, book.copies - issuedCount);
+}
+function toggleAddBook(show){ $('addBookForm').style.display = show ? '' : 'none'; }
+function saveNewBook(){
+  const t = $('newTitle').value.trim();
+  const a = $('newAuthor').value.trim();
+  const c = $('newCategory').value;
+  const cp = parseInt($('newCopies').value) || 1;
+  if(!t||!a){ alert('Enter title and author'); return; }
+  state.books.push({ id: genId(), title:t, author:a, category:c, copies:cp });
+  saveAll(); renderBooks(); renderCategoryFilter(); toggleAddBook(false);
+  $('newTitle').value=''; $('newAuthor').value='';
+}
+function deleteBook(id){
+  if(!confirm('Delete this book?')) return;
+  state.books = state.books.filter(b=>b.id!==id);
+  state.issued = state.issued.filter(i=>i.bookId!==id);
+  saveAll(); renderBooks(); renderIssuedTable(); updateStats();
+}
+function editBook(id){
+  const b = state.books.find(x=>x.id===id);
+  if(!b) return alert('Book not found');
+  const t = prompt('Title', b.title);
+  if(t===null) return;
+  const a = prompt('Author', b.author);
+  if(a===null) return;
+  const c = prompt('Category', b.category || 'Other');
+  if(c===null) return;
+  const cp = parseInt(prompt('Copies', b.copies)) || b.copies;
+  b.title=t; b.author=a; b.category=c; b.copies=cp;
+  saveAll(); renderBooks(); renderCategoryFilter();
+}
+
+/* ---------- Students ---------- */
+function renderStudentsTable(){
+  const tbody = $('studentsTable').querySelector('tbody');
+  tbody.innerHTML = '';
+  const students = state.users.filter(u=>u.role==='student');
+  students.forEach(s=>{
+    tbody.insertAdjacentHTML('beforeend', `<tr>
+      <td>${s.id}</td><td>${s.name}</td>
+      <td><button class="btn" onclick="viewStudent('${s.id}')">View</button>
+      <button class="btn secondary" onclick="removeStudent('${s.id}')">Remove</button></td>
+    </tr>`);
+  });
+  $('statStudents').textContent = students.length;
+}
+function addStudent(){
+  const name = $('studentName').value.trim();
+  const id = $('studentId').value.trim();
+  if(!name||!id) return alert('Enter name and ID');
+  if(state.users.some(u=>u.id===id)) return alert('ID already exists');
+  state.users.push({ id:id, name:name, pwd:'student', role:'student' });
+  saveAll(); $('studentName').value=''; $('studentId').value=''; renderStudentsTable();
+}
+function removeStudent(id){
+  if(!confirm('Remove student and their issued records?')) return;
+  state.users = state.users.filter(u=>u.id!==id);
+  state.issued = state.issued.filter(i=>i.userId!==id);
+  saveAll(); renderStudentsTable(); renderIssuedTable(); updateStats();
+}
+function viewStudent(id){
+  const u = state.users.find(x=>x.id===id);
+  alert(`Student: ${u.name}\nID: ${u.id}`);
+}
+
+/* ---------- Issue / Return ---------- */
+function populateIssueSelects(){
+  const stuSel = $('selectStudent'); stuSel.innerHTML='';
+  state.users.filter(u=>u.role==='student').forEach(s=> stuSel.insertAdjacentHTML('beforeend', `<option value="${s.id}">${s.name} (${s.id})</option>`));
+  const bookSel = $('selectBook'); bookSel.innerHTML='';
+  state.books.forEach(b=> bookSel.insertAdjacentHTML('beforeend', `<option value="${b.id}">${b.title} — ${b.author} (${getAvailableCopies(b.id)} av)</option>`));
+}
+function quickIssue(bookId){
+  if(!(state.currentUser && state.currentUser.role!=='guest')) {
+    if(!confirm('You are not logged in. Login as a student to issue, or use admin to issue for someone. Go to Login?')){ return; }
+    navigate('auth'); return;
+  }
+  if(state.currentUser.role==='student'){
+    issueBookTo(state.currentUser.id, bookId, 14);
+    alert('Book issued to you'); renderBooks(); renderIssuedTable(); updateStats(); return;
+  } else if(state.currentUser.role==='admin'){
+    populateIssueSelects(); showRoute('issue'); $('selectBook').value = bookId;
+    return;
+  } else {
+    alert('Only students or admin can issue'); navigate('auth');
+  }
+}
+function issueSelected(){
+  const uid = $('selectStudent').value;
+  const bid = $('selectBook').value;
+  const days = parseInt($('issueDays').value) || 14;
+  issueBookTo(uid, bid, days);
+  renderIssuedTable(); renderBooks(); updateStats();
+}
+function issueBookTo(userId, bookId, days){
+  if(getAvailableCopies(bookId)<=0){ return alert('No copies available'); }
+  const now = new Date();
+  const due = new Date(now.getTime() + days*24*60*60*1000);
+  state.issued.push({ id: genId(), bookId, userId, issuedOn: now.toISOString(), dueOn: due.toISOString(), returned: false, returnedOn:null, fine:0 });
+  saveAll();
+}
+function renderIssuedTable(){
+  const tbody = $('issuedTable').querySelector('tbody'); tbody.innerHTML='';
+  state.issued.forEach(rec=>{
+    const b = state.books.find(x=>x.id===rec.bookId) || {title:'Deleted'};
+    const u = state.users.find(x=>x.id===rec.userId) || {name:'Unknown'};
+    const issued = new Date(rec.issuedOn), due = new Date(rec.dueOn);
+    const today = new Date();
+    let fine = 0;
+    if(!rec.returned && today>due){ const days = Math.floor((today - due)/(24*60*60*1000)); fine = days * 5; } // 5 rupees/day
+    if(rec.returned && rec.fine) fine = rec.fine;
+    const action = rec.returned ? `<span class="muted">Returned</span>` : `<button class="btn" onclick="returnBook('${rec.id}')">Return</button>`;
+    tbody.insertAdjacentHTML('beforeend', `<tr>
+      <td>${b.title}</td>
+      <td>${u.name} (${rec.userId})</td>
+      <td>${issued.toLocaleDateString()}</td>
+      <td>${due.toLocaleDateString()}</td>
+      <td>₹${fine}</td>
+      <td>${action}</td>
+    </tr>`);
+  });
+  $('statIssued').textContent = state.issued.filter(i=>!i.returned).length;
+}
+function returnBook(issueId){
+  const rec = state.issued.find(i=>i.id===issueId);
+  if(!rec) return alert('Record not found');
+  if(rec.returned) return alert('Already returned');
+  const due = new Date(rec.dueOn); const today = new Date();
+  let fine = 0;
+  if(today>due){ const days = Math.ceil((today - due)/(24*60*60*1000)); fine = days * 5; }
+  rec.returned = true; rec.returnedOn = today.toISOString(); rec.fine = fine;
+  saveAll(); renderIssuedTable(); renderBooks(); updateStats();
+  alert(`Book returned. Fine: ₹${fine}`);
+}
+
+/* ---------- AUTH ---------- */
+function login(){
+  const id = $('loginId').value.trim(); const pwd = $('loginPwd').value;
+  const user = state.users.find(u=>u.id===id && u.pwd===pwd);
+  if(!user) return alert('Invalid credentials');
+  state.currentUser = user;
+  updateUserUI(); navigate('home');
+}
+function signup(){
+  const name = $('suName').value.trim(); const id = $('suId').value.trim(); const pwd = $('suPwd').value;
+  if(!name||!id||!pwd) return alert('Fill all fields');
+  if(state.users.some(u=>u.id===id)) return alert('ID already taken');
+  const user = { id, name, pwd, role:'student' };
+  state.users.push(user); saveAll();
+  alert('Account created. You can login now.');
+  $('suName').value='';$('suId').value='';$('suPwd').value='';
+}
+function prefillAdmin(){ $('loginId').value='admin'; $('loginPwd').value='admin'; }
+
+/* ---------- Stats & misc ---------- */
+function updateStats(){
+  $('statBooks').textContent = state.books.length;
+  $('statStudents').textContent = state.users.filter(u=>u.role==='student').length;
+  $('statIssued').textContent = state.issued.filter(i=>!i.returned).length;
+}
+
+/* ---------- Export ---------- */
+function exportData(){
+  console.log('USERS', state.users);
+  console.log('BOOKS', state.books);
+  console.log('ISSUED', state.issued);
+  alert('Data exported to console (open DevTools).');
+}
+
+/* ---------- boot ---------- */
+init();
+    </script>
+</body>
+
+</html>
